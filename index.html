@@ -797,27 +797,38 @@ const sections = [
     eyebrow: "10 · The Retro",
     title: "The Retro",
     visual: `
-      <div style="display:flex; flex-direction:column; gap:22px;">
-        <div class="stat-row">
-          <div class="stat">
-            <div style="font-family:var(--serif); font-size:34px; font-weight:400; letter-spacing:-0.5px; display:flex; align-items:center; gap:14px;">
-              <span style="color:var(--bad);">3.6s</span>
-              <span style="font-size:20px; color:var(--muted);">→</span>
-              <span style="color:var(--good);">&lt;1s</span>
-            </div>
-            <div class="stat-label">Grid load time</div>
+      <div style="display:flex; flex-direction:column; gap:26px;">
+        <div style="display:flex; flex-wrap:wrap; gap:18px 36px;">
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="font-family:var(--serif); font-size:38px; font-weight:400; letter-spacing:-0.5px; line-height:1.1; color:var(--ink);"><span style="color:var(--bad);">3.6s</span> <span style="font-size:22px; color:var(--muted);">→</span> <span style="color:var(--good);">&lt;1s</span></div>
+            <div style="font-size:14px; line-height:1.4; color:var(--body);">Grid load time</div>
           </div>
-          <div class="stat"><div class="stat-value">~35x</div><div class="stat-label">Faster filters and sorts</div></div>
-          <div class="stat"><div class="stat-value">93</div><div class="stat-label">Accounts on Idea Lists</div></div>
-          <div class="stat"><div class="stat-value">~3,000</div><div class="stat-label">Merge Match uses in 90 days</div></div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="font-family:var(--serif); font-size:38px; font-weight:400; letter-spacing:-0.5px; line-height:1.1; color:var(--ink);">~35x</div>
+            <div style="font-size:14px; line-height:1.4; color:var(--body);">Faster filters and sorts</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="font-family:var(--serif); font-size:38px; font-weight:400; letter-spacing:-0.5px; line-height:1.1; color:var(--ink);">93</div>
+            <div style="font-size:14px; line-height:1.4; color:var(--body);">Accounts on Idea Lists</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="font-family:var(--serif); font-size:38px; font-weight:400; letter-spacing:-0.5px; line-height:1.1; color:var(--ink);">~3,000</div>
+            <div style="font-size:14px; line-height:1.4; color:var(--body);">Merge Match uses in 90 days</div>
+          </div>
         </div>
-        <div style="display:flex; flex-direction:column; gap:14px; padding-top:4px; border-top:1px solid var(--hairline);">
-          <div><strong style="color:var(--ink); font-family:var(--serif); font-size:17px; font-weight:400;">Constraints are information.</strong><br><span style="font-size:14px; color:var(--body);">The Angular limitation didn't slow this down — it told me exactly where to focus.</span></div>
-          <div><strong style="color:var(--ink); font-family:var(--serif); font-size:17px; font-weight:400;">Bets compound.</strong><br><span style="font-size:14px; color:var(--body);">One filter drawer decision shaped four surfaces over two years.</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-top:22px; border-top:1px solid var(--hairline);">
+          <div>
+            <div style="font-family:var(--serif); font-size:21px; color:var(--ink); margin-bottom:6px;">Constraints are information.</div>
+            <div style="font-size:15.5px; line-height:1.55; color:var(--body);">The Angular limitation didn't slow this down. It told me exactly where to focus.</div>
+          </div>
+          <div>
+            <div style="font-family:var(--serif); font-size:21px; color:var(--ink); margin-bottom:6px;">Bets compound.</div>
+            <div style="font-size:15.5px; line-height:1.55; color:var(--body);">One filter drawer decision shaped four surfaces over two years.</div>
+          </div>
         </div>
-        <div style="font-size:14px; color:var(--muted); font-style:italic; padding-top:4px; border-top:1px solid var(--hairline);">The goal was never just to make the grid faster. It was to make good decisions reusable — so the next hard problem started from a stronger foundation instead of zero.</div>
+        <div style="font-size:15.5px; line-height:1.55; color:var(--body); font-style:italic; padding-top:22px; border-top:1px solid var(--hairline);">The goal was never just to make the grid faster. It was to make good decisions reusable, so the next hard problem started from a stronger foundation instead of zero.</div>
       </div>`,
-    script: `Load time went from 3.6 seconds to about 1, and filters and sorts went from seconds to near instant. I don't have satisfaction data, so the stronger proof is what it made possible. Idea Lists now sit on 93 accounts, and Merge Match has been used nearly 3,000 times in 90 days. Tables are how most of our data surfaces, and once this rebuild set the pattern, teams stopped relitigating it and started extending it. Idea Lists, Themes, and Impact Reports all shipped faster on that same vocabulary. It's also where we proved out incremental Angular-to-React adoption — rewrite only the piece causing pain — which became the playbook for later migrations.||Two things I'd carry forward: constraints are information, and bets compound. The goal was never a faster grid — it was making good decisions reusable.`,
+    script: `Load time went from 3.6 seconds to about 1, and filters and sorts went from seconds to near instant.||I don't have satisfaction data, so the stronger proof is what it made possible. Idea Lists now sit on 93 accounts, and Merge Match has been used nearly 3,000 times in 90 days.||Tables are how most of our data surfaces. Once this rebuild set the pattern, teams stopped relitigating it and started extending it. Idea Lists, Themes, and Impact Reports all shipped faster on that same vocabulary.||It's also where we proved out incremental Angular-to-React adoption. Rewrite only the piece causing pain. That became the playbook for later migrations.||Two things I'd carry forward. Constraints are information, and bets compound.`,
     columns: false,
     note: null
   },
@@ -901,13 +912,27 @@ const sections = [
   eyebrow: "04 · Who We Designed For",
   title: "Who we designed for.",
   visual: `
-    <div class="stat-row">
-      <div class="stat"><div class="stat-value">124</div><div class="stat-label">Customers surveyed on six AI features</div></div>
-      <div class="stat"><div class="stat-value">91%</div><div class="stat-label">Valued theme detection, the highest of the six (97% in target accounts)</div></div>
-      <div class="stat"><div class="stat-value">54%</div><div class="stat-label">Of revenue sits in target accounts, which hold 94% of open ideas</div></div>
+    <div style="display:flex; flex-wrap:wrap; gap:20px;">
+      <div style="flex:1 1 220px; min-width:0; background:#eef3fe; border-radius:18px; padding:28px 30px; display:flex; flex-direction:column; gap:16px;">
+        <div style="width:44px; height:44px; border-radius:11px; background:#ffffff; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 3h6v3H9z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+        <div style="font-family:var(--serif); font-size:52px; font-weight:400; line-height:1; letter-spacing:-0.03em; color:var(--ink);">91%</div>
+        <div style="font-size:15px; line-height:1.5; color:var(--body);">of 124 surveyed customers rated theme detection valuable, the highest of six AI features</div>
+      </div>
+      <div style="flex:1 1 220px; min-width:0; background:#eef3fe; border-radius:18px; padding:28px 30px; display:flex; flex-direction:column; gap:16px;">
+        <div style="width:44px; height:44px; border-radius:11px; background:#ffffff; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v9"></path><path d="M14.6 9.7c-.4-1-1.4-1.6-2.6-1.6-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.2 5 3.8 0 1.1-1.1 1.9-2.5 1.9-1.2 0-2.3-.6-2.7-1.7"></path></svg></div>
+        <div style="font-family:var(--serif); font-size:52px; font-weight:400; line-height:1; letter-spacing:-0.03em; color:var(--ink);">54%</div>
+        <div style="font-size:15px; line-height:1.5; color:var(--body);">of revenue sat in the target accounts</div>
+      </div>
+      <div style="flex:1 1 220px; min-width:0; background:#eef3fe; border-radius:18px; padding:28px 30px; display:flex; flex-direction:column; gap:16px;">
+        <div style="width:44px; height:44px; border-radius:11px; background:#ffffff; display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"></path><circle cx="17" cy="9" r="2.4"></circle><path d="M17 13.8c2.4 0 4 1.7 4 4.2"></path></svg></div>
+        <div style="font-family:var(--serif); font-size:52px; font-weight:400; line-height:1; letter-spacing:-0.03em; color:var(--ink);">94%</div>
+        <div style="font-size:15px; line-height:1.5; color:var(--body);">of all open ideas sat in the target accounts</div>
+      </div>
     </div>
-    <div style="margin-top:18px; font-size:14px; color:var(--body); line-height:1.5;">Prototype testing with eight teams followed.</div>`,
-  script: `Before designing anything, I surveyed 124 customers on six AI features. Theme detection came out on top, valued by 91% overall and 97% in the accounts we cared most about. Those target accounts held 54% of revenue and 94% of open ideas, so I designed for them first, then tested prototypes with eight teams.`,
+    <div class="finding-block" style="margin-top:22px; margin-bottom:0;">
+      <div class="finding-text">Sentiment tested best because it pointed people to a next step, which became a rule: every summary should lead to an action.</div>
+    </div>`,
+  script: `Our CEO and chief revenue officer set the target accounts and surveyed customers on six possible AI features. Theme detection came out on top, and the target accounts held 54% of revenue and 94% of open ideas. My prototype testing with eight teams found that theme detection needed at least a hundred pieces of feedback to be useful, so those accounts were also where it could work. They knew the product well, so I built on familiar patterns like Idea Lists instead of teaching new ones.`,
   columns: false,
   note: null
 },
